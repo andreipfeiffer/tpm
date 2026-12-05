@@ -1,17 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
-import { TEST_EMAIL, TEST_PASSWORD } from "../test/helpers.ts";
-
-async function login(page: Page) {
-  await page.goto("/login");
-  await page.locator('wa-input[name="email"] input').fill(TEST_EMAIL);
-  await page.locator('wa-input[name="password"] input').fill(TEST_PASSWORD);
-  await page.getByRole("button", { name: "Log in" }).click();
-  await expect(page).toHaveURL(/\/projects$/);
-}
-
-test.beforeEach(async ({ page }) => {
-  await login(page);
-});
+// Core flows through the app; the seeded user is logged in for every test (see fixtures.ts).
+import { expect, test, TEST_EMAIL } from "./fixtures.ts";
 
 test("projects: tabs and pagination", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Projects" })).toBeVisible();
