@@ -1,0 +1,708 @@
+/* tPM styles on top of Web Awesome's theme. Use --wa-* tokens, not raw values,
+   so light/dark mode and the theme keep working (exception: the project row bar keeps v1's colours). */
+
+:root {
+  /* v1's status colours: the row bar and the status pills */
+  --app-color-started: #b3ecb1;
+  --app-color-almost-done: rgb(33, 199, 27);
+  --app-color-soon: #e9ca30;
+  --app-color-late: #ec5454;
+  --app-bar-neutral: #f5f5f5;
+  --app-max-width: 72rem;
+}
+.wa-dark {
+  --app-bar-neutral: var(--wa-color-neutral-fill-quiet);
+}
+
+body {
+  background: var(--wa-color-surface-lowered);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-container {
+  width: 100%;
+  max-width: var(--app-max-width);
+  margin-inline: auto;
+  padding-inline: var(--wa-space-l);
+}
+
+.app-main {
+  flex: 1;
+  padding-block: var(--wa-space-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--wa-space-xl);
+}
+
+.app-footer {
+  padding-block: var(--wa-space-l);
+  color: var(--wa-color-text-quiet);
+  text-align: center;
+}
+
+/* ---- header ---- */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--wa-color-surface-default);
+  border-bottom: var(--wa-border-width-s) solid var(--wa-color-surface-border);
+  padding-block: var(--wa-space-s);
+}
+.app-logo {
+  display: inline-flex;
+}
+.wa-dark .app-logo img,
+.wa-dark .app-login img {
+  filter: invert(1);
+}
+.app-nav__link {
+  color: var(--wa-color-text-quiet);
+  text-decoration: none;
+  font-weight: var(--wa-font-weight-semibold);
+  padding: var(--wa-space-xs) var(--wa-space-s);
+  border-radius: var(--wa-border-radius-m);
+}
+.app-nav__link:hover {
+  color: var(--wa-color-text-normal);
+  background: var(--wa-color-neutral-fill-quiet);
+}
+.app-nav__link.is-active {
+  color: var(--wa-color-brand-on-quiet);
+  background: var(--wa-color-brand-fill-quiet);
+}
+
+/* ---- page parts ---- */
+.app-page-header h1 {
+  margin: 0;
+}
+.app-page-header p {
+  margin: 0;
+}
+.app-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wa-space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--wa-font-size-s);
+  color: var(--wa-color-text-quiet);
+}
+.app-breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wa-space-2xs);
+  margin: 0;
+  min-width: 0;
+}
+.app-breadcrumbs li + li::before {
+  content: "›";
+  color: var(--wa-color-text-quiet);
+}
+.app-breadcrumbs a {
+  color: var(--wa-color-text-quiet);
+}
+.app-breadcrumbs a:hover {
+  color: var(--wa-color-text-link);
+}
+.app-breadcrumbs [aria-current] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Flash messages are toasts: fixed at the top centre, over the page, so nothing moves. */
+.app-toast {
+  position: fixed;
+  inset-block-start: var(--wa-space-m);
+  inset-inline: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--wa-space-m);
+  pointer-events: none; /* only the toast itself takes clicks */
+}
+.app-flash {
+  pointer-events: auto;
+  width: max-content;
+  max-width: min(100%, 32rem);
+  box-shadow: var(--wa-shadow-l);
+  animation: app-toast-in 0.25s ease-out;
+  transition:
+    opacity var(--wa-transition-slow),
+    translate var(--wa-transition-slow);
+}
+.app-flash.is-hiding {
+  opacity: 0;
+  translate: 0 -0.5rem;
+}
+.app-flash__body {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+.app-flash__body wa-button {
+  margin-block: calc(-1 * var(--wa-space-xs));
+  margin-inline-end: calc(-1 * var(--wa-space-xs));
+}
+@keyframes app-toast-in {
+  from {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-flash {
+    animation: none;
+    transition: none;
+  }
+}
+
+.app-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wa-space-2xs);
+  padding: var(--wa-space-2xs);
+  background: var(--wa-color-surface-default);
+  border: var(--wa-border-width-s) solid var(--wa-color-surface-border);
+  border-radius: var(--wa-border-radius-l);
+  width: fit-content;
+  max-width: 100%;
+}
+.app-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wa-space-xs);
+  padding: var(--wa-space-xs) var(--wa-space-m);
+  border-radius: var(--wa-border-radius-m);
+  color: var(--wa-color-text-quiet);
+  text-decoration: none;
+  font-weight: var(--wa-font-weight-semibold);
+  font-size: var(--wa-font-size-s);
+}
+.app-tabs__tab:hover {
+  color: var(--wa-color-text-normal);
+  background: var(--wa-color-neutral-fill-quiet);
+}
+.app-tabs__tab.is-active {
+  color: var(--wa-color-brand-on-quiet);
+  background: var(--wa-color-brand-fill-quiet);
+}
+
+/* ---- tables ---- */
+.app-table-wrap {
+  overflow-x: auto;
+  background: var(--wa-color-surface-default);
+  border: var(--wa-border-width-s) solid var(--wa-color-surface-border);
+  border-radius: var(--wa-border-radius-l) var(--wa-border-radius-l) 0 0; /* square bottom corners */
+}
+.app-table {
+  width: 100%;
+  /* separate, not collapse: a collapsed border hangs half outside its cell, which breaks the row bar */
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0;
+}
+.app-table th {
+  text-align: start;
+  font-size: var(--wa-font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--wa-color-text-quiet);
+  padding: var(--wa-space-s) var(--wa-space-m);
+  border-bottom: var(--wa-border-width-s) solid var(--wa-color-surface-border);
+  white-space: nowrap;
+}
+.app-table td {
+  padding: var(--wa-space-s) var(--wa-space-m);
+  border-bottom: var(--wa-border-width-s) solid var(--wa-color-surface-border);
+  vertical-align: middle;
+}
+.app-table tbody tr:last-child td {
+  border-bottom: none;
+}
+/* every data row highlights under the pointer (projects, clients, reports) */
+.app-table tbody tr:not(.app-separator):hover td {
+  background: var(--app-bar-neutral); /* the grey of the thin left bar */
+}
+/* The coloured bar on the left of each project row, as in v1: 5px wide, in v1's colours. */
+.app-row {
+  --app-bar: var(--app-bar-neutral);
+}
+/* A stripe, not a border: a 5px left border meets the cell's 1px bottom border at an angle and
+   leaves a notch at the bottom. The stripe also covers that bottom border, so bars run unbroken. */
+.app-row td:first-child {
+  position: relative;
+  padding-inline-start: calc(var(--wa-space-m) + 5px);
+}
+.app-row td:first-child::before {
+  content: "";
+  position: absolute;
+  inset-block: 0 calc(-1 * var(--wa-border-width-s));
+  inset-inline-start: 0;
+  width: 5px;
+  background: var(--app-bar);
+}
+/* the last row has no bottom border: stopping at the cell edge keeps the stripe from
+   poking 1px out of the table, which made its scrolling container scroll vertically */
+.app-table tbody tr:last-child td:first-child::before {
+  inset-block-end: 0;
+}
+.app-row--started {
+  --app-bar: var(--app-color-started);
+}
+.app-row--almost-done {
+  --app-bar: var(--app-color-almost-done);
+}
+.app-row.is-soon {
+  --app-bar: var(--app-color-soon);
+}
+.app-row.is-late {
+  --app-bar: var(--app-color-late);
+}
+.app-urgency--soon {
+  color: var(--wa-color-warning-on-quiet);
+}
+.app-urgency--late {
+  color: var(--wa-color-danger-on-quiet);
+  font-weight: var(--wa-font-weight-semibold);
+}
+/* Project table: fixed layout. Every column but the title has a fixed width that fits its content;
+   the title takes all the remaining space and truncates long names, so columns line up across pages and tabs. */
+.app-table--projects {
+  table-layout: fixed;
+  min-width: 34rem; /* title at least 11.5rem; below this the table scrolls sideways */
+}
+.app-table--projects.app-table--timing {
+  min-width: 48.5rem;
+}
+.app-table--projects .app-col-status {
+  width: 8rem;
+}
+.app-table--projects .app-col-deadline {
+  width: 7.5rem; /* "05 Sept 2024" */
+}
+.app-table--projects .app-col-days {
+  width: 7rem;
+}
+.app-table--projects .app-col-price {
+  width: 7.5rem;
+}
+.app-table--projects .app-col-actions {
+  width: 7rem;
+}
+.app-table--projects thead th,
+.app-table--projects .app-row td {
+  white-space: nowrap;
+}
+.app-row-client {
+  color: var(--wa-color-text-quiet);
+}
+.app-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app-title-link {
+  font-weight: var(--wa-font-weight-semibold);
+  color: var(--wa-color-text-normal);
+  text-decoration: none;
+}
+.app-title-link:hover {
+  color: var(--wa-color-text-link);
+  text-decoration: underline;
+}
+.app-cell-num {
+  text-align: end !important;
+  white-space: nowrap;
+}
+.app-cell-days {
+  white-space: nowrap;
+}
+.app-cell-actions {
+  width: 1%;
+  white-space: nowrap;
+}
+.app-cell-actions .wa-cluster {
+  flex-wrap: nowrap;
+}
+.app-col-count {
+  width: 7rem;
+}
+.app-col-rank {
+  width: 3rem;
+}
+.app-separator td {
+  padding: 0 var(--wa-space-m);
+  background: var(--wa-color-surface-lowered);
+}
+.app-separator span {
+  display: block;
+  padding-block: var(--wa-space-2xs);
+  font-size: var(--wa-font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--wa-color-text-quiet);
+}
+.app-status-form wa-select {
+  min-width: 9.5rem;
+}
+.app-status {
+  white-space: nowrap; /* "almost done" stays one pill */
+  text-transform: uppercase;
+  font-size: 0.625rem; /* 10px: uppercase reads larger, and "ALMOST DONE" must fit the phone column */
+  font-weight: var(--wa-font-weight-semibold);
+  letter-spacing: 0.02em;
+  padding-inline: 0.8em;
+}
+/* pills in the row bar's colours: a tint of it, its colour as the border, darker text */
+wa-tag.app-status[data-status="started"],
+wa-tag.app-status[data-status="almost done"] {
+  background-color: color-mix(in oklab, var(--app-pill) 22%, transparent);
+  border-color: var(--app-pill);
+  color: color-mix(in oklab, var(--app-pill), black 55%);
+}
+wa-tag.app-status[data-status="started"] {
+  --app-pill: var(--app-color-started);
+}
+wa-tag.app-status[data-status="almost done"] {
+  --app-pill: var(--app-color-almost-done);
+}
+/* paid: solid dark green with white text */
+wa-tag.app-status[data-status="paid"] {
+  background-color: #1e7a1a;
+  border-color: #1e7a1a;
+  color: white;
+}
+.app-status-date {
+  margin-top: var(--wa-space-2xs);
+  font-size: var(--wa-font-size-2xs);
+}
+.wa-dark wa-tag.app-status[data-status="started"],
+.wa-dark wa-tag.app-status[data-status="almost done"] {
+  color: color-mix(in oklab, var(--app-pill), white 35%);
+}
+.app-cell-nowrap {
+  white-space: nowrap;
+}
+.app-money b {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- pager ---- */
+.app-pager {
+  color: var(--wa-color-text-quiet);
+}
+.app-pager__gap {
+  padding-inline: var(--wa-space-xs);
+}
+
+/* ---- empty states, cards, forms ---- */
+.app-empty {
+  padding: var(--wa-space-3xl) var(--wa-space-l);
+  text-align: center;
+  color: var(--wa-color-text-quiet);
+  background: var(--wa-color-surface-default);
+  border: var(--wa-border-width-s) dashed var(--wa-color-surface-border);
+  border-radius: var(--wa-border-radius-l);
+}
+.app-empty__icon {
+  font-size: var(--wa-font-size-3xl);
+}
+.app-empty p {
+  margin: 0;
+}
+
+.app-login {
+  max-width: 24rem;
+  width: 100%;
+  margin: var(--wa-space-3xl) auto 0;
+}
+.app-login p {
+  margin: 0;
+}
+
+/* project form: 6 columns, so rows split 4+2 (66/33) or 2+2+2 (33/33/33) */
+.app-project-form {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--wa-space-l);
+  align-items: start;
+}
+.app-span-2 { grid-column: span 2; }
+.app-span-4 { grid-column: span 4; }
+.app-span-6 { grid-column: span 6; }
+.app-field-error {
+  color: var(--wa-color-danger-on-quiet);
+}
+.app-dialog-actions {
+  justify-content: flex-end;
+}
+.app-search {
+  max-width: 24rem;
+}
+
+.app-client-field {
+  position: relative;
+}
+.app-suggestions {
+  position: absolute;
+  z-index: 20;
+  inset-inline: 0;
+  top: calc(100% - var(--wa-space-l));
+  display: flex;
+  flex-direction: column;
+  padding: var(--wa-space-2xs);
+  background: var(--wa-color-surface-raised);
+  border: var(--wa-border-width-s) solid var(--wa-color-surface-border);
+  border-radius: var(--wa-border-radius-m);
+  box-shadow: var(--wa-shadow-l);
+}
+.app-suggestions[hidden] {
+  display: none;
+}
+.app-suggestions button {
+  all: unset;
+  cursor: pointer;
+  padding: var(--wa-space-xs) var(--wa-space-s);
+  border-radius: var(--wa-border-radius-s);
+}
+.app-suggestions button:hover,
+.app-suggestions button[aria-selected="true"] {
+  background: var(--wa-color-brand-fill-quiet);
+  color: var(--wa-color-brand-on-quiet);
+}
+
+.app-detail {
+  --min-column-size: 20rem;
+  align-items: start;
+}
+.app-dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--wa-space-s) var(--wa-space-l);
+  align-items: center;
+  margin: 0;
+}
+.app-dl dt {
+  color: var(--wa-color-text-quiet);
+  font-weight: var(--wa-font-weight-semibold);
+}
+.app-dl dd {
+  margin: 0;
+}
+.app-description {
+  margin-top: var(--wa-space-l);
+  padding-top: var(--wa-space-l);
+  border-top: var(--wa-border-width-s) solid var(--wa-color-surface-border);
+  white-space: pre-line;
+}
+.app-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--wa-space-s);
+}
+
+.app-chart-card {
+  width: 100%;
+}
+.app-chart {
+  position: relative;
+  height: 18rem;
+}
+/* legend below the chart, as in v1: centred, a rounded colour square before each year */
+.app-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--wa-space-xs) var(--wa-space-l);
+  list-style: none;
+  margin: var(--wa-space-m) 0 0;
+  padding: 0;
+}
+.app-chart-legend li {
+  margin: 0;
+}
+.app-chart-legend button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wa-space-xs);
+  padding: var(--wa-space-3xs) var(--wa-space-2xs);
+  border: none;
+  border-radius: var(--wa-border-radius-s);
+  background: none;
+  color: var(--wa-color-text-normal);
+  font: inherit;
+  font-size: var(--wa-font-size-s);
+  cursor: pointer;
+}
+.app-chart-legend button:hover {
+  background: var(--wa-color-neutral-fill-quiet);
+}
+.app-chart-legend button[aria-pressed="false"] {
+  color: var(--wa-color-text-quiet);
+  text-decoration: line-through;
+}
+.app-chart-legend button[aria-pressed="false"] .app-chart-legend__swatch {
+  opacity: 0.3;
+}
+.app-chart-legend__swatch {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 5px;
+}
+.app-notes {
+  --min-column-size: 20rem;
+}
+.app-settings {
+  --min-column-size: 20rem;
+  align-items: start;
+}
+.app-flush {
+  margin: 0;
+}
+.app-separator-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.app-separator-list li {
+  margin: 0; /* Web Awesome indents list items */
+  padding-block: var(--wa-space-2xs);
+  border-bottom: var(--wa-border-width-s) solid var(--wa-color-surface-border);
+}
+.app-separator-list li:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 40rem) {
+  .app-container {
+    padding-inline: var(--wa-space-s);
+  }
+}
+
+/* Small screens (v1's breakpoint): fewer tabs and columns, as v1 did.
+   The project list keeps Project, Status and Deadline; edit and delete are on the project page. */
+@media (max-width: 48rem) {
+  .app-project-form > * {
+    grid-column: 1 / -1;
+  }
+  .app-desktop-only {
+    display: none !important;
+  }
+  .app-cell-days {
+    display: none;
+  }
+  .app-table--projects .app-col-price,
+  .app-table--projects .app-cell-price,
+  .app-table--projects .app-col-actions,
+  .app-table--projects .app-cell-actions {
+    display: none;
+  }
+  .app-table--projects,
+  .app-table--projects.app-table--timing {
+    min-width: 0;
+  }
+  /* automatic layout: in a fixed one Chrome still shares width with the hidden columns,
+     leaving the title column almost nothing */
+  .app-table--projects {
+    table-layout: auto;
+  }
+  /* header on one line: logo, the three sections and the account icon */
+  .app-header .wa-split,
+  .app-header .wa-cluster.wa-gap-xl {
+    gap: var(--wa-space-xs);
+  }
+  .app-nav {
+    gap: var(--wa-space-3xs);
+  }
+  .app-nav__link {
+    padding-inline: var(--wa-space-xs);
+    font-size: var(--wa-font-size-s);
+  }
+  .app-account::part(base) {
+    padding-inline: var(--wa-space-xs);
+  }
+  .app-tabs__tab {
+    padding-inline: var(--wa-space-xs);
+  }
+  .app-table--projects th,
+  .app-table--projects td {
+    padding-inline: var(--wa-space-xs);
+  }
+  .app-table--projects .app-row td:first-child {
+    padding-inline-start: calc(var(--wa-space-xs) + 5px);
+  }
+  .app-table--projects .app-col-status {
+    width: 6.5rem; /* the widest pill, "almost done", on one line */
+  }
+  .app-table--projects .app-col-deadline {
+    width: 6.5rem;
+  }
+  /* names and statuses wrap instead of being cut off */
+  .app-table--projects .app-row td,
+  .app-table--projects .app-truncate {
+    white-space: normal;
+  }
+  .app-table--projects .app-cell-title {
+    overflow-wrap: anywhere;
+  }
+  .app-table--projects .app-row td.app-cell-nowrap {
+    white-space: nowrap;
+  }
+}
+
+.app-suggestions small {
+  padding: var(--wa-space-xs) var(--wa-space-s);
+}
+.app-timeline li {
+  margin: 0;
+}
+/* card titles: no heading margin, it made the header taller below the text than above */
+wa-card > [slot="header"] {
+  margin: 0;
+}
+.app-history-card::part(header) {
+  border-bottom: none;
+}
+.app-history-card::part(body) {
+  padding-block-start: 0; /* without the border, the header's own padding is gap enough */
+}
+
+/* ---- Hover feedback ------------------------------------------------------------------
+   Plain buttons (edit and delete icons, pager, account menu, Cancel) get a tinted background
+   and a border in the same colour: on a hovered table row the tint alone barely showed.
+   The border replaces Web Awesome's transparent 1px one, so nothing shifts. Delete buttons turn red. */
+wa-button[appearance="plain"]::part(base) {
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+wa-button[appearance="plain"]:not([disabled]):hover::part(base) {
+  background-color: var(--wa-color-brand-fill-quiet);
+  border-color: var(--wa-color-brand-border-loud);
+  color: var(--wa-color-brand-on-quiet);
+}
+wa-button.app-btn-danger:not([disabled]):hover::part(base) {
+  background-color: var(--wa-color-danger-fill-quiet);
+  border-color: var(--wa-color-danger-border-loud);
+  color: var(--wa-color-danger-on-quiet);
+}
+.app-logo {
+  transition: opacity 0.15s;
+}
+.app-logo:hover {
+  opacity: 0.6;
+}
+@media (prefers-reduced-motion: reduce) {
+  wa-button[appearance="plain"]::part(base),
+  .app-logo {
+    transition: none;
+  }
+}

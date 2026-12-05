@@ -1,0 +1,21 @@
+{
+  // tsc only type-checks: Node runs the .ts files directly (type stripping),
+  // so only erasable TypeScript syntax is allowed (no enums, namespaces,
+  // parameter properties) and imports keep their .ts extension.
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["esnext"],
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "skipLibCheck": true
+  },
+  "include": ["src", "scripts", "test", "e2e", "drizzle.config.ts", "playwright.config.ts"]
+}

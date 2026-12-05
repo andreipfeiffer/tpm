@@ -1,0 +1,27 @@
+# systemd unit for tPM v2. Replaces the old "upsidedown.ro.tpm" service.
+#   sudo cp deploy/tpm.service /etc/systemd/system/tpm.service
+#   sudo systemctl daemon-reload && sudo systemctl enable --now tpm
+[Unit]
+Description=tPM - tiny Project Manager (v2)
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+Type=simple
+User=tpm
+WorkingDirectory=/srv/tpm/v2
+Environment=NODE_ENV=production
+# DATABASE_URL, PORT, APP_TZ, COOKIE_SECURE=true, ...
+EnvironmentFile=/srv/tpm/v2/.env
+ExecStart=/usr/bin/node src/server.ts
+Restart=on-failure
+RestartSec=3
+# hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadOnlyPaths=/srv/tpm/v2
+
+[Install]
+WantedBy=multi-user.target

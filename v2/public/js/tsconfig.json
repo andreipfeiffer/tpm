@@ -1,0 +1,18 @@
+{
+  // Browser scripts are plain JS (no build); tsc checks them through JSDoc.
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "types": [],
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    // components.js imports Web Awesome by its served URL; check it against the installed files
+    "paths": { "/vendor/webawesome/*": ["../../node_modules/@awesome.me/webawesome/dist-cdn/*"] }
+  },
+  "include": ["*.js", "*.d.ts"]
+}
