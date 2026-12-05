@@ -2,6 +2,7 @@ module.exports = {
   port: process.env.PORT || 3001,
   mysql: {
     host: "localhost",
+    port: process.env.MYSQL_PORT || 3306,
     user: "root",
     password: "root",
     database: "tpm"
