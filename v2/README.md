@@ -88,6 +88,7 @@ Against the provided dump: 4 users, 1,135 clients, 2,537 projects and 9,822 stat
 ## Conventions
 
 - **Icons:** always `icon("name")` from `src/views/icons.ts`, never `<wa-icon name="…">`. The icons are one cached SVG sprite (`/static/icons.svg`) drawn with `<svg><use>`, so they paint with the page; `<wa-icon>` fetches each SVG with JavaScript after the first paint (from Font Awesome's CDN by default), which makes icons blink on every page load. To add one, put its Font Awesome Free (solid) name in `ICON_NAMES`.
+- **Styles and scripts:** every page loads two files, `public/css/app.css` and `public/js/main.js`, which the server bundles with Web Awesome and minifies when it starts (`src/views/bundles.ts`), then serves at hashed URLs cached for a year. Don't link Web Awesome's files directly: they are ~130 separate requests. A new Web Awesome component goes in `public/js/components.js`. Page-specific scripts (the reports charts) stay separate under `/static`.
 
 ## Behaviour carried over from v1
 

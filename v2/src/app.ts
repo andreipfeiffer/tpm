@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
+import { compress } from "hono/compress";
 import { csrf } from "hono/csrf";
 import { html } from "hono/html";
 import { secureHeaders } from "hono/secure-headers";
@@ -10,6 +11,7 @@ import { clientRoutes } from "./routes/clients.ts";
 import { projectRoutes } from "./routes/projects.ts";
 import { reportRoutes } from "./routes/reports.ts";
 import { settingsRoutes } from "./routes/settings.ts";
+import { SCRIPT, STYLES } from "./views/bundles.ts";
 import { icon, ICON_SPRITE, ICON_SPRITE_URL } from "./views/icons.ts";
 import { layout } from "./views/layout.ts";
 
@@ -21,13 +23,18 @@ export function createApp() {
   app.use(secureHeaders({ crossOriginEmbedderPolicy: false }));
   // Form posts must come from this site (checks the Origin header).
   app.use(csrf());
+  // gzip pages, styles and scripts (the browser says which encodings it accepts)
+  app.use(compress());
 
   // Static files: our own, plus the browser builds of Web Awesome and Chart.js straight from node_modules.
   const cache = (seconds: number) => ({ "Cache-Control": `public, max-age=${seconds}` });
   // the icon sprite (see views/icons.ts): its URL carries a hash of its content, so it can be cached for a year
-  app.get(ICON_SPRITE_URL.split("?")[0]!, (c) =>
-    c.body(ICON_SPRITE, 200, { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=31536000, immutable" }),
-  );
+  const forever = "public, max-age=31536000, immutable";
+  app.get(ICON_SPRITE_URL.split("?")[0]!, (c) => c.body(ICON_SPRITE, 200, { "Content-Type": "image/svg+xml", "Cache-Control": forever }));
+  // the page stylesheet and script, bundled at startup (see views/bundles.ts), are cached the same way
+  for (const b of [STYLES, SCRIPT]) {
+    app.get(b.path, (c) => c.body(b.body, 200, { "Content-Type": b.type, "Cache-Control": forever }));
+  }
   app.use(
     "/static/*",
     serveStatic({ root, rewriteRequestPath: (p) => p.replace(/^\/static/, "/public"), onFound: (_p, c) => c.header("Cache-Control", cache(300)["Cache-Control"]) }),

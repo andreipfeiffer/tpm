@@ -1,5 +1,5 @@
 // @ts-check
-// Small behaviours on top of the server-rendered pages. Plain JS, no build.
+// Small behaviours on top of the server-rendered pages. Plain JS, bundled into main.js at server start.
 
 /** @typedef {HTMLElement & { value: string, open?: boolean }} WaControl */
 

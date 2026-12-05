@@ -3,6 +3,7 @@ import type { Flash } from "../lib/flash.ts";
 import type { SessionUser } from "../auth/sessions.ts";
 import type { Html } from "./components.ts";
 import { icon } from "./icons.ts";
+import { SCRIPT, STYLES } from "./bundles.ts";
 
 export const WA = "/vendor/webawesome";
 
@@ -35,13 +36,9 @@ export function layout({ title, user, nav = null, flash, scripts = [], body }: L
         document.documentElement.classList.replace("wa-light", "wa-dark");
       }
     </script>
-    <link rel="stylesheet" href="${WA}/styles/webawesome.css">
-    <link rel="stylesheet" href="/static/css/app.css">
-    <!-- components are defined before the first paint (see public/js/components.js) -->
-    <script type="module" blocking="render" src="/static/js/components.js"></script>
-    <!-- sets Web Awesome's base path and catches any component missing from components.js -->
-    <script type="module" src="${WA}/webawesome.loader.js"></script>
-    <script type="module" src="/static/js/app.js"></script>
+    <link rel="stylesheet" href="${STYLES.url}">
+    <!-- Web Awesome components are defined before the first paint (see public/js/components.js) -->
+    <script type="module" blocking="render" src="${SCRIPT.url}"></script>
     ${scripts.map((src) => html`<script type="module" src="${src}"></script>`)}
   </head>
   <body>

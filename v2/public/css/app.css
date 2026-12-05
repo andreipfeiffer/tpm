@@ -1,5 +1,8 @@
 /* tPM styles on top of Web Awesome's theme. Use --wa-* tokens, not raw values,
-   so light/dark mode and the theme keep working (exception: the project row bar keeps v1's colours). */
+   so light/dark mode and the theme keep working (exception: the project row bar keeps v1's colours).
+   Served bundled with Web Awesome's styles (see src/views/bundles.ts). */
+
+@import "/vendor/webawesome/styles/webawesome.css";
 
 :root {
   /* v1's status colours: the row bar and the status pills */

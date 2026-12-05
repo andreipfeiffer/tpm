@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node --env-file-if-exists=.env src/server.ts",
-    "dev": "node --env-file-if-exists=.env --watch src/server.ts",
+    "dev": "node --env-file-if-exists=.env --watch-path=src --watch-path=public src/server.ts",
     "check": "tsc -p tsconfig.json && tsc -p public/js/tsconfig.json",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --env-file-if-exists=.env scripts/db-migrate.ts",
@@ -24,6 +24,7 @@
     "@hono/node-server": "^2.1.11",
     "chart.js": "^4.6.2",
     "drizzle-orm": "^0.45.4",
+    "esbuild": "^0.25.12",
     "hono": "^4.13.23",
     "mysql2": "^3.26.1"
   },
