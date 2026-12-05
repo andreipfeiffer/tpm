@@ -38,9 +38,9 @@ settingsRoutes.get("/", async (c) => {
                     ${separators.map((sep) => {
                       const d = describeSeparator(sep);
                       return html`<li class="wa-split">
-                        <span>${d.date} <wa-tag size="small" appearance="filled" variant="${sep.year === null ? "brand" : "neutral"}">${d.repeat}</wa-tag></span>
+                        <span>${d.date} <wa-tag size="s" appearance="filled" variant="${sep.year === null ? "brand" : "neutral"}">${d.repeat}</wa-tag></span>
                         <form method="post" action="/settings/separators/${sep.id}/delete">
-                          <wa-button class="app-btn-danger" type="submit" appearance="plain" size="small">${icon("trash-can", { label: `Remove ${d.date}` })}</wa-button>
+                          <wa-button class="app-btn-danger" type="submit" appearance="plain" size="s">${icon("trash-can", { label: `Remove ${d.date}` })}</wa-button>
                         </form>
                       </li>`;
                     })}

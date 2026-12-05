@@ -74,7 +74,7 @@ export function statusForm(p: { id: number; status: Status }, back: string): Htm
 }
 
 function deleteButton(p: { id: number; name: string }, back: string): Html {
-  return html`<wa-button class="app-btn-danger" appearance="plain" size="small" data-delete-action="/projects/${p.id}/delete" data-delete-name="${p.name}" data-delete-back="${back}">
+  return html`<wa-button class="app-btn-danger" appearance="plain" size="s" data-delete-action="/projects/${p.id}/delete" data-delete-name="${p.name}" data-delete-back="${back}">
     ${icon("trash-can", { label: `Delete ${p.name}` })}
   </wa-button>`;
 }
@@ -122,7 +122,7 @@ export function projectRows(rows: ProjectListRow[], clock: Clock, currency: stri
       <td class="app-cell-num app-cell-price">${money(projectValue(p), currency)}</td>
       <td class="app-cell-actions">
         <div class="wa-cluster wa-gap-3xs">
-          <wa-button appearance="plain" size="small" href="/projects/${p.id}/edit">${icon("pen", { label: `Edit ${p.name}` })}</wa-button>
+          <wa-button appearance="plain" size="s" href="/projects/${p.id}/edit">${icon("pen", { label: `Edit ${p.name}` })}</wa-button>
           ${deleteButton(p, back)}
         </div>
       </td>
@@ -273,9 +273,9 @@ export function projectFormPage(values: ProjectFormValues, errors: FieldErrors, 
       <form method="post" action="${action}" class="wa-stack wa-gap-l" novalidate>
         ${hasErrors ? html`<wa-callout variant="danger" size="s">${icon("triangle-exclamation", { slot: "icon" })}Please fix the fields marked below.</wa-callout>` : ""}
         <div class="app-project-form">
-          <wa-input class="app-span-4" size="large" name="name" label="Project name" value="${values.name}" required maxlength="255" ${errors.name ? html`with-hint` : ""}>${fieldError(errors, "name")}</wa-input>
+          <wa-input class="app-span-4" size="l" name="name" label="Project name" value="${values.name}" required maxlength="255" ${errors.name ? html`with-hint` : ""}>${fieldError(errors, "name")}</wa-input>
           <div class="app-client-field app-span-2" data-client-search>
-            <wa-input size="large" name="clientName" label="Client" value="${values.clientName}" autocomplete="off" with-clear hint="Leave empty for no client."></wa-input>
+            <wa-input size="l" name="clientName" label="Client" value="${values.clientName}" autocomplete="off" with-clear hint="Leave empty for no client."></wa-input>
             <div class="app-suggestions" role="listbox" hidden data-suggestions></div>
           </div>
           <wa-select class="app-span-2" name="status" label="Status" value="${values.status}">

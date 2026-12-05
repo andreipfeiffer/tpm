@@ -56,7 +56,7 @@ export function layout({ title, user, nav = null, flash, scripts = [], body }: L
                 ${navLink("/reports", "Reports", nav === "reports")}
               </nav>
             </div>
-            <wa-button class="app-account${nav === "settings" ? " is-active" : ""}" href="/settings" appearance="plain" size="small" title="Settings">
+            <wa-button class="app-account${nav === "settings" ? " is-active" : ""}" href="/settings" appearance="plain" size="s" title="Settings">
               ${icon("circle-user", { label: "Settings", slot: "start" })}<span class="app-desktop-only">${user.email}</span>
             </wa-button>
           </div>
@@ -68,7 +68,7 @@ export function layout({ title, user, nav = null, flash, scripts = [], body }: L
             ${icon(flash.kind === "success" ? "circle-check" : "triangle-exclamation", { slot: "icon" })}
             <div class="wa-split wa-gap-s app-flash__body">
               <span>${flash.message}</span>
-              <wa-button appearance="plain" size="small" data-flash-close>${icon("xmark", { label: "Close" })}</wa-button>
+              <wa-button appearance="plain" size="s" data-flash-close>${icon("xmark", { label: "Close" })}</wa-button>
             </div>
           </wa-callout>
         </div>`

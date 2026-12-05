@@ -34,18 +34,18 @@ export function pager(
     ${summary}
     <div class="wa-cluster wa-gap-2xs">
       ${prev
-        ? html`<wa-button size="small" appearance="plain" href="${prev}" rel="prev">${icon("chevron-left", { label: "Previous page" })}</wa-button>`
-        : html`<wa-button size="small" appearance="plain" disabled>${icon("chevron-left", { label: "Previous page" })}</wa-button>`}
+        ? html`<wa-button size="s" appearance="plain" href="${prev}" rel="prev">${icon("chevron-left", { label: "Previous page" })}</wa-button>`
+        : html`<wa-button size="s" appearance="plain" disabled>${icon("chevron-left", { label: "Previous page" })}</wa-button>`}
       ${pageWindow(page.page, page.pageCount).map((p) =>
         p === null
           ? html`<span class="app-pager__gap">…</span>`
           : p === page.page
-            ? html`<wa-button size="small" variant="brand" appearance="filled" aria-current="page">${p}</wa-button>`
-            : html`<wa-button size="small" appearance="plain" href="${hrefFor(p)}">${p}</wa-button>`,
+            ? html`<wa-button size="s" variant="brand" appearance="filled" aria-current="page">${p}</wa-button>`
+            : html`<wa-button size="s" appearance="plain" href="${hrefFor(p)}">${p}</wa-button>`,
       )}
       ${next
-        ? html`<wa-button size="small" appearance="plain" href="${next}" rel="next">${icon("chevron-right", { label: "Next page" })}</wa-button>`
-        : html`<wa-button size="small" appearance="plain" disabled>${icon("chevron-right", { label: "Next page" })}</wa-button>`}
+        ? html`<wa-button size="s" appearance="plain" href="${next}" rel="next">${icon("chevron-right", { label: "Next page" })}</wa-button>`
+        : html`<wa-button size="s" appearance="plain" disabled>${icon("chevron-right", { label: "Next page" })}</wa-button>`}
     </div>
   </nav>`;
 }

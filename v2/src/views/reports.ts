@@ -113,13 +113,13 @@ function yearNav(years: string[], current: string): Html {
   return html`<nav class="app-pager wa-split" aria-label="Years">
     <span class="wa-caption-m">${years.length} years with income</span>
     <div class="wa-cluster wa-gap-2xs">
-      ${newer ? html`<wa-button size="small" appearance="plain" href="/reports?year=${newer}">${icon("chevron-left", { slot: "start" })}${newer}</wa-button>` : ""}
+      ${newer ? html`<wa-button size="s" appearance="plain" href="/reports?year=${newer}">${icon("chevron-left", { slot: "start" })}${newer}</wa-button>` : ""}
       ${newestFirst.map((y) =>
         y === current
-          ? html`<wa-button size="small" variant="brand" appearance="filled" aria-current="page">${y}</wa-button>`
-          : html`<wa-button size="small" appearance="plain" href="/reports?year=${y}">${y}</wa-button>`,
+          ? html`<wa-button size="s" variant="brand" appearance="filled" aria-current="page">${y}</wa-button>`
+          : html`<wa-button size="s" appearance="plain" href="/reports?year=${y}">${y}</wa-button>`,
       )}
-      ${older ? html`<wa-button size="small" appearance="plain" href="/reports?year=${older}">${older}${icon("chevron-right", { slot: "end" })}</wa-button>` : ""}
+      ${older ? html`<wa-button size="s" appearance="plain" href="/reports?year=${older}">${older}${icon("chevron-right", { slot: "end" })}</wa-button>` : ""}
     </div>
   </nav>`;
 }
