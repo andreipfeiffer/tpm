@@ -423,6 +423,10 @@ wa-tag.app-status[data-status="paid"] {
   vertical-align: -0.125em;
   overflow: visible;
 }
+/* an icon that is a button's only content (edit, delete, ...) reads small at text size */
+.app-icon[role="img"]:only-child {
+  height: 1.25em;
+}
 .app-empty p {
   margin: 0;
 }
