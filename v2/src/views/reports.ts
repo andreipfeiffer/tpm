@@ -3,6 +3,7 @@ import type { ClientTotal, MonthTotal, PaidProject, YearTotal } from "../data/re
 import { formatMonthKey } from "../lib/dates.ts";
 import type { Page } from "../lib/pagination.ts";
 import { emptyState, linkTabs, money, pageHeader, pager, urlWith, type Html } from "./components.ts";
+import { icon } from "./icons.ts";
 
 export const REPORT_TABS = {
   month: "Income per month",
@@ -46,12 +47,12 @@ function tabs(active: ReportTab): Html {
 function notes(unpaid: { count: number; total: number }, currency: string): Html {
   return html`<div class="wa-grid wa-gap-l app-notes">
     <wa-callout variant="neutral" size="s">
-      <wa-icon slot="icon" name="circle-info"></wa-icon>
+      ${icon("circle-info", { slot: "icon" })}
       Projects count in the month they were <b>paid</b>, at their final price (or the estimate when there is no final price).
     </wa-callout>
     ${unpaid.count
       ? html`<wa-callout variant="warning" size="s">
-          <wa-icon slot="icon" name="hourglass-half"></wa-icon>
+          ${icon("hourglass-half", { slot: "icon" })}
           <a href="/projects?status=finished">${unpaid.count} finished project(s)</a> not paid yet, worth ${money(unpaid.total, currency)}.
         </wa-callout>`
       : ""}
@@ -112,13 +113,13 @@ function yearNav(years: string[], current: string): Html {
   return html`<nav class="app-pager wa-split" aria-label="Years">
     <span class="wa-caption-m">${years.length} years with income</span>
     <div class="wa-cluster wa-gap-2xs">
-      ${newer ? html`<wa-button size="small" appearance="plain" href="/reports?year=${newer}"><wa-icon slot="start" name="chevron-left"></wa-icon>${newer}</wa-button>` : ""}
+      ${newer ? html`<wa-button size="small" appearance="plain" href="/reports?year=${newer}">${icon("chevron-left", { slot: "start" })}${newer}</wa-button>` : ""}
       ${newestFirst.map((y) =>
         y === current
           ? html`<wa-button size="small" variant="brand" appearance="filled" aria-current="page">${y}</wa-button>`
           : html`<wa-button size="small" appearance="plain" href="/reports?year=${y}">${y}</wa-button>`,
       )}
-      ${older ? html`<wa-button size="small" appearance="plain" href="/reports?year=${older}">${older}<wa-icon slot="end" name="chevron-right"></wa-icon></wa-button>` : ""}
+      ${older ? html`<wa-button size="small" appearance="plain" href="/reports?year=${older}">${older}${icon("chevron-right", { slot: "end" })}</wa-button>` : ""}
     </div>
   </nav>`;
 }

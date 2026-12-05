@@ -10,6 +10,7 @@ import { clientRoutes } from "./routes/clients.ts";
 import { projectRoutes } from "./routes/projects.ts";
 import { reportRoutes } from "./routes/reports.ts";
 import { settingsRoutes } from "./routes/settings.ts";
+import { icon, ICON_SPRITE, ICON_SPRITE_URL } from "./views/icons.ts";
 import { layout } from "./views/layout.ts";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -23,6 +24,10 @@ export function createApp() {
 
   // Static files: our own, plus the browser builds of Web Awesome and Chart.js straight from node_modules.
   const cache = (seconds: number) => ({ "Cache-Control": `public, max-age=${seconds}` });
+  // the icon sprite (see views/icons.ts): its URL carries a hash of its content, so it can be cached for a year
+  app.get(ICON_SPRITE_URL.split("?")[0]!, (c) =>
+    c.body(ICON_SPRITE, 200, { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=31536000, immutable" }),
+  );
   app.use(
     "/static/*",
     serveStatic({ root, rewriteRequestPath: (p) => p.replace(/^\/static/, "/public"), onFound: (_p, c) => c.header("Cache-Control", cache(300)["Cache-Control"]) }),
@@ -71,7 +76,7 @@ export function createApp() {
       layout({
         title: "Error",
         user: c.get("user"),
-        body: html`<wa-callout variant="danger"><wa-icon slot="icon" name="triangle-exclamation"></wa-icon>Something went wrong. Please try again.</wa-callout>`,
+        body: html`<wa-callout variant="danger">${icon("triangle-exclamation", { slot: "icon" })}Something went wrong. Please try again.</wa-callout>`,
       }),
       500,
     );

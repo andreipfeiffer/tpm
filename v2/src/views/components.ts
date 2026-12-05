@@ -1,6 +1,7 @@
 import { html } from "hono/html";
 import { pageWindow, type Page } from "../lib/pagination.ts";
 import type { Status } from "../lib/statuses.ts";
+import { icon } from "./icons.ts";
 
 export type Html = ReturnType<typeof html>;
 
@@ -33,8 +34,8 @@ export function pager(
     ${summary}
     <div class="wa-cluster wa-gap-2xs">
       ${prev
-        ? html`<wa-button size="small" appearance="plain" href="${prev}" rel="prev"><wa-icon name="chevron-left" label="Previous page"></wa-icon></wa-button>`
-        : html`<wa-button size="small" appearance="plain" disabled><wa-icon name="chevron-left" label="Previous page"></wa-icon></wa-button>`}
+        ? html`<wa-button size="small" appearance="plain" href="${prev}" rel="prev">${icon("chevron-left", { label: "Previous page" })}</wa-button>`
+        : html`<wa-button size="small" appearance="plain" disabled>${icon("chevron-left", { label: "Previous page" })}</wa-button>`}
       ${pageWindow(page.page, page.pageCount).map((p) =>
         p === null
           ? html`<span class="app-pager__gap">…</span>`
@@ -43,8 +44,8 @@ export function pager(
             : html`<wa-button size="small" appearance="plain" href="${hrefFor(p)}">${p}</wa-button>`,
       )}
       ${next
-        ? html`<wa-button size="small" appearance="plain" href="${next}" rel="next"><wa-icon name="chevron-right" label="Next page"></wa-icon></wa-button>`
-        : html`<wa-button size="small" appearance="plain" disabled><wa-icon name="chevron-right" label="Next page"></wa-icon></wa-button>`}
+        ? html`<wa-button size="small" appearance="plain" href="${next}" rel="next">${icon("chevron-right", { label: "Next page" })}</wa-button>`
+        : html`<wa-button size="small" appearance="plain" disabled>${icon("chevron-right", { label: "Next page" })}</wa-button>`}
     </div>
   </nav>`;
 }
@@ -116,7 +117,7 @@ export function pageHeader(title: string, actions: Html | string = "", subtitle:
 
 export function emptyState(message: string, action: Html | string = ""): Html {
   return html`<div class="app-empty wa-stack wa-align-items-center wa-gap-m">
-    <wa-icon name="folder-open" class="app-empty__icon"></wa-icon>
+    ${icon("folder-open", { class: "app-empty__icon" })}
     <p>${message}</p>
     ${action}
   </div>`;

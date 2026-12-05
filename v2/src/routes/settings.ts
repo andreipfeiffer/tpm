@@ -8,6 +8,7 @@ import { setFlash, takeFlash } from "../lib/flash.ts";
 import { parseId } from "../lib/forms.ts";
 import { pageHeader } from "../views/components.ts";
 import { layout } from "../views/layout.ts";
+import { icon } from "../views/icons.ts";
 
 export const settingsRoutes = new Hono<AppEnv>();
 
@@ -25,7 +26,7 @@ settingsRoutes.get("/", async (c) => {
       body: html`
         ${pageHeader(
           "Settings",
-          html`<form method="post" action="/logout"><wa-button type="submit"><wa-icon slot="start" name="right-from-bracket"></wa-icon>Log out</wa-button></form>`,
+          html`<form method="post" action="/logout"><wa-button type="submit">${icon("right-from-bracket", { slot: "start" })}Log out</wa-button></form>`,
           user.email,
         )}
         <div class="wa-grid wa-gap-xl app-settings">
@@ -39,7 +40,7 @@ settingsRoutes.get("/", async (c) => {
                       return html`<li class="wa-split">
                         <span>${d.date} <wa-tag size="small" appearance="filled" variant="${sep.year === null ? "brand" : "neutral"}">${d.repeat}</wa-tag></span>
                         <form method="post" action="/settings/separators/${sep.id}/delete">
-                          <wa-button class="app-btn-danger" type="submit" appearance="plain" size="small"><wa-icon name="trash-can" label="Remove ${d.date}"></wa-icon></wa-button>
+                          <wa-button class="app-btn-danger" type="submit" appearance="plain" size="small">${icon("trash-can", { label: `Remove ${d.date}` })}</wa-button>
                         </form>
                       </li>`;
                     })}

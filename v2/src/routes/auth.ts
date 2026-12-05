@@ -5,6 +5,7 @@ import { dummyVerify } from "../auth/passwords.ts";
 import { checkPassword, findUserByEmail } from "../data/users.ts";
 import { safeRedirectPath } from "../lib/flash.ts";
 import { layout } from "../views/layout.ts";
+import { icon } from "../views/icons.ts";
 
 function loginPage(next: string, error = "", email = "") {
   return layout({
@@ -17,7 +18,7 @@ function loginPage(next: string, error = "", email = "") {
       <wa-card>
         <form method="post" action="/login" class="wa-stack wa-gap-l">
           <h1 class="wa-heading-l">Log in</h1>
-          ${error ? html`<wa-callout variant="danger" size="s"><wa-icon slot="icon" name="triangle-exclamation"></wa-icon>${error}</wa-callout>` : ""}
+          ${error ? html`<wa-callout variant="danger" size="s">${icon("triangle-exclamation", { slot: "icon" })}${error}</wa-callout>` : ""}
           <input type="hidden" name="next" value="${next}">
           <wa-input name="email" label="Email or username" value="${email}" autocomplete="username" required autofocus></wa-input>
           <wa-input name="password" type="password" label="Password" autocomplete="current-password" password-toggle required></wa-input>

@@ -4,6 +4,7 @@ import type { ProjectListRow } from "../data/projects.ts";
 import type { Page } from "../lib/pagination.ts";
 import { confirmDelete, emptyState, pageHeader, pager, urlWith, type Html } from "./components.ts";
 import { deleteDialog, projectRows, projectTable, type Clock } from "./projects.ts";
+import { icon } from "./icons.ts";
 
 export function clientsListPage(opts: {
   query: string;
@@ -13,10 +14,10 @@ export function clientsListPage(opts: {
 }): Html {
   const { query, rows, page, unassigned } = opts;
   return html`
-    ${pageHeader("Clients", html`<wa-button variant="brand" data-dialog="open new-client"><wa-icon slot="start" name="plus"></wa-icon>New client</wa-button>`)}
+    ${pageHeader("Clients", html`<wa-button variant="brand" data-dialog="open new-client">${icon("plus", { slot: "start" })}New client</wa-button>`)}
     <form method="get" action="/clients" class="app-search" role="search">
       <wa-input name="q" value="${query}" placeholder="Search clients" with-clear aria-label="Search clients" data-clear-submits>
-        <wa-icon slot="start" name="magnifying-glass"></wa-icon>
+        ${icon("magnifying-glass", { slot: "start" })}
       </wa-input>
     </form>
     ${rows.length || (!query && unassigned)
@@ -67,9 +68,9 @@ export function clientDetailPage(opts: {
   const { client, rows, page, clock, currency, back } = opts;
   const base = client ? `/clients/${client.id}` : "/clients/none";
   const actions = client
-    ? html`<wa-button href="${urlWith("/projects/new", { client: client.name })}" variant="brand"><wa-icon slot="start" name="plus"></wa-icon>New project</wa-button>
-        <wa-button data-dialog="open edit-client"><wa-icon slot="start" name="pen"></wa-icon>Edit</wa-button>
-        <wa-button class="app-btn-danger" appearance="plain" data-dialog="open delete-client"><wa-icon name="trash-can" label="Delete client"></wa-icon></wa-button>`
+    ? html`<wa-button href="${urlWith("/projects/new", { client: client.name })}" variant="brand">${icon("plus", { slot: "start" })}New project</wa-button>
+        <wa-button data-dialog="open edit-client">${icon("pen", { slot: "start" })}Edit</wa-button>
+        <wa-button class="app-btn-danger" appearance="plain" data-dialog="open delete-client">${icon("trash-can", { label: "Delete client" })}</wa-button>`
     : "";
   return html`
     ${pageHeader(client ? client.name : "No client", actions, client ? client.description : "Projects not assigned to a client", [

@@ -85,6 +85,10 @@ Against the provided dump: 4 users, 1,135 clients, 2,537 projects and 9,822 stat
 9. **Check:** log in (the old password works and is upgraded), open Projects, Clients and Reports.
 10. **Roll back** if needed: stop `tpm` and start `upsidedown.ro.tpm` again. The v1 database was never written to.
 
+## Conventions
+
+- **Icons:** always `icon("name")` from `src/views/icons.ts`, never `<wa-icon name="…">`. The icons are one cached SVG sprite (`/static/icons.svg`) drawn with `<svg><use>`, so they paint with the page; `<wa-icon>` fetches each SVG with JavaScript after the first paint (from Font Awesome's CDN by default), which makes icons blink on every page load. To add one, put its Font Awesome Free (solid) name in `ICON_NAMES`.
+
 ## Behaviour carried over from v1
 
 - **Statuses:** on hold, started, almost done, finished, paid, cancelled. The default "Active" tab shows the first three, sorted by nearest deadline. The other tabs are sorted by the most recent status change.

@@ -17,6 +17,7 @@ import {
   urlWith,
   type Html,
 } from "./components.ts";
+import { icon } from "./icons.ts";
 
 export type Clock = { now: Date; timeZone: string };
 
@@ -74,7 +75,7 @@ export function statusForm(p: { id: number; status: Status }, back: string): Htm
 
 function deleteButton(p: { id: number; name: string }, back: string): Html {
   return html`<wa-button class="app-btn-danger" appearance="plain" size="small" data-delete-action="/projects/${p.id}/delete" data-delete-name="${p.name}" data-delete-back="${back}">
-    <wa-icon name="trash-can" label="Delete ${p.name}"></wa-icon>
+    ${icon("trash-can", { label: `Delete ${p.name}` })}
   </wa-button>`;
 }
 
@@ -121,7 +122,7 @@ export function projectRows(rows: ProjectListRow[], clock: Clock, currency: stri
       <td class="app-cell-num app-cell-price">${money(projectValue(p), currency)}</td>
       <td class="app-cell-actions">
         <div class="wa-cluster wa-gap-3xs">
-          <wa-button appearance="plain" size="small" href="/projects/${p.id}/edit"><wa-icon name="pen" label="Edit ${p.name}"></wa-icon></wa-button>
+          <wa-button appearance="plain" size="small" href="/projects/${p.id}/edit">${icon("pen", { label: `Edit ${p.name}` })}</wa-button>
           ${deleteButton(p, back)}
         </div>
       </td>
@@ -187,7 +188,7 @@ export function projectsListPage(opts: {
   }));
   const sortedByDeadline = filter === "active" || isActiveStatus(filter);
   return html`
-    ${pageHeader("Projects", html`<wa-button variant="brand" href="/projects/new"><wa-icon slot="start" name="plus"></wa-icon>New project</wa-button>`)}
+    ${pageHeader("Projects", html`<wa-button variant="brand" href="/projects/new">${icon("plus", { slot: "start" })}New project</wa-button>`)}
     ${linkTabs(tabs, "Filter projects by status")}
     ${rows.length
       ? html`${projectTable(projectRows(rows, clock, currency, back, sortedByDeadline ? { separators, prevDeadline } : { timing: false }), filter)}
@@ -217,7 +218,7 @@ export function projectDetailPage(opts: {
   return html`
     ${pageHeader(
       p.name,
-      html`<wa-button href="/projects/${p.id}/edit" variant="brand"><wa-icon slot="start" name="pen"></wa-icon>Edit</wa-button>
+      html`<wa-button href="/projects/${p.id}/edit" variant="brand">${icon("pen", { slot: "start" })}Edit</wa-button>
         ${deleteButton(p, "/projects")}`,
       "",
       [{ label: "Projects", href: "/projects" }, { label: p.name }],
@@ -270,7 +271,7 @@ export function projectFormPage(values: ProjectFormValues, errors: FieldErrors, 
     )}
     <wa-card>
       <form method="post" action="${action}" class="wa-stack wa-gap-l" novalidate>
-        ${hasErrors ? html`<wa-callout variant="danger" size="s"><wa-icon slot="icon" name="triangle-exclamation"></wa-icon>Please fix the fields marked below.</wa-callout>` : ""}
+        ${hasErrors ? html`<wa-callout variant="danger" size="s">${icon("triangle-exclamation", { slot: "icon" })}Please fix the fields marked below.</wa-callout>` : ""}
         <div class="app-project-form">
           <wa-input class="app-span-4" size="large" name="name" label="Project name" value="${values.name}" required maxlength="255" ${errors.name ? html`with-hint` : ""}>${fieldError(errors, "name")}</wa-input>
           <div class="app-client-field app-span-2" data-client-search>

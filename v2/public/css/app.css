@@ -411,6 +411,15 @@ wa-tag.app-status[data-status="paid"] {
 .app-empty__icon {
   font-size: var(--wa-font-size-3xl);
 }
+/* icons from the sprite (src/views/icons.ts): 1em tall, as wide as the icon, in the text colour */
+.app-icon {
+  height: 1em;
+  width: auto;
+  flex-shrink: 0;
+  fill: currentColor;
+  vertical-align: -0.125em;
+  overflow: visible;
+}
 .app-empty p {
   margin: 0;
 }

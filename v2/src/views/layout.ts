@@ -2,6 +2,7 @@ import { html } from "hono/html";
 import type { Flash } from "../lib/flash.ts";
 import type { SessionUser } from "../auth/sessions.ts";
 import type { Html } from "./components.ts";
+import { icon } from "./icons.ts";
 
 export const WA = "/vendor/webawesome";
 
@@ -56,7 +57,7 @@ export function layout({ title, user, nav = null, flash, scripts = [], body }: L
               </nav>
             </div>
             <wa-button class="app-account${nav === "settings" ? " is-active" : ""}" href="/settings" appearance="plain" size="small" title="Settings">
-              <wa-icon slot="start" name="circle-user" label="Settings"></wa-icon><span class="app-desktop-only">${user.email}</span>
+              ${icon("circle-user", { label: "Settings", slot: "start" })}<span class="app-desktop-only">${user.email}</span>
             </wa-button>
           </div>
         </header>`
@@ -64,10 +65,10 @@ export function layout({ title, user, nav = null, flash, scripts = [], body }: L
     ${flash
       ? html`<div class="app-toast" role="${flash.kind === "success" ? "status" : "alert"}">
           <wa-callout class="app-flash" variant="${flash.kind}" data-autohide>
-            <wa-icon slot="icon" name="${flash.kind === "success" ? "circle-check" : "triangle-exclamation"}"></wa-icon>
+            ${icon(flash.kind === "success" ? "circle-check" : "triangle-exclamation", { slot: "icon" })}
             <div class="wa-split wa-gap-s app-flash__body">
               <span>${flash.message}</span>
-              <wa-button appearance="plain" size="small" data-flash-close><wa-icon name="xmark" label="Close"></wa-icon></wa-button>
+              <wa-button appearance="plain" size="small" data-flash-close>${icon("xmark", { label: "Close" })}</wa-button>
             </div>
           </wa-callout>
         </div>`
